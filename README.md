@@ -42,7 +42,7 @@
 
 
 
-####  GitHub Stats
+###  GitHub Stats
 
 <p align="left">
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=sandeepb-2710&theme=tokyonight&hide_border=true" width="49%" />
