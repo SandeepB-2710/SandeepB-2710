@@ -8,13 +8,11 @@
 
 <!-- Social Badges — clean flat style -->
 <p align="center">
-  <a href="https://linkedin.com/in/sandeep-badiger"><img src="./linkedin.svg" alt="LinkedIn"/></a>
-  <a href="mailto:bsandeep2277@gmail.com"><img src="./gmail.svg" alt="Gmail"/></a>
-  <a href="https://github.com/SandeepB-2710"><img src="./github.svg" alt="GitHub"/></a>
-</p>
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=sandeepb-2710&style=flat&color=70A5FD&label=PROFILE+VIEWS" alt="Profile views"/>
+  <a href="https://linkedin.com/in/sandeep-badiger"><img src="./linkedin.svg" alt="LinkedIn" align="top"/></a>
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bsandeep2277@gmail.com"><img src="./gmail.svg" alt="Gmail" align="top"/></a>
+  <a href="https://github.com/SandeepB-2710"><img src="./github.svg" alt="GitHub" align="top"/></a>
+  &nbsp;&nbsp;
+  <img src="https://komarev.com/ghpvc/?username=sandeepb-2710&style=flat&color=70A5FD&label=PROFILE+VIEWS" height="28" alt="Profile views" align="top"/>
 </p>
 
 ---
