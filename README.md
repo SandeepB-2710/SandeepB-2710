@@ -74,6 +74,22 @@
   <img src="https://img.shields.io/badge/Linux-1F2430?style=for-the-badge&logo=linux&logoColor=FCC624" alt="Linux"/>
 </p>
 
+### Tech Stack
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-1F2430?style=flat&logo=openjdk&logoColor=F89820&logoSize=auto" height="32" alt="Java"/>
+  <img src="https://img.shields.io/badge/Spring-1F2430?style=flat&logo=spring&logoColor=6DB33F&logoSize=auto" height="32" alt="Spring"/>
+  <img src="https://img.shields.io/badge/React-1F2430?style=flat&logo=react&logoColor=61DAFB&logoSize=auto" height="32" alt="React"/>
+  <img src="https://img.shields.io/badge/Python-1F2430?style=flat&logo=python&logoColor=FFD43B&logoSize=auto" height="32" alt="Python"/>
+  <img src="https://img.shields.io/badge/MySQL-1F2430?style=flat&logo=mysql&logoColor=5DA9D6&logoSize=auto" height="32" alt="MySQL"/>
+  <br/>
+  <img src="https://img.shields.io/badge/MongoDB-1F2430?style=flat&logo=mongodb&logoColor=47A248&logoSize=auto" height="32" alt="MongoDB"/>
+  <img src="https://img.shields.io/badge/Docker-1F2430?style=flat&logo=docker&logoColor=2496ED&logoSize=auto" height="32" alt="Docker"/>
+  <img src="https://img.shields.io/badge/Git-1F2430?style=flat&logo=git&logoColor=F05032&logoSize=auto" height="32" alt="Git"/>
+  <img src="https://img.shields.io/badge/Postman-1F2430?style=flat&logo=postman&logoColor=FF6C37&logoSize=auto" height="32" alt="Postman"/>
+  <img src="https://img.shields.io/badge/Linux-1F2430?style=flat&logo=linux&logoColor=FCC624&logoSize=auto" height="32" alt="Linux"/>
+</p>
+
 ---
 
 ### Projects
