@@ -13,6 +13,8 @@
   <a href="https://github.com/SandeepB-2710"><img src="./github.svg" alt="GitHub" align="top"/></a>
   &nbsp;&nbsp;
 
+  <img src="https://komarev.com/ghpvc/?username=sandeepb-2710&style=flat&color=70A5FD&label=%F0%9F%91%81%EF%B8%8F" width="91" height="38" alt="Profile views" align="top"/>
+
   <img src="https://komarev.com/ghpvc/?username=sandeepb-2710&style=flat&color=70A5FD&label=%F0%9F%91%81%EF%B8%8F" height="38" alt="Profile views" align="top"/>
   <img src="https://komarev.com/ghpvc/?username=sandeepb-2710&style=flat&color=70A5FD&label=PROFILE+VIEWS" height="28" alt="Profile views" align="top"/>
 </p>
