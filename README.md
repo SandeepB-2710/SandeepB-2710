@@ -27,12 +27,6 @@
 
 ### Tech Stack
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=java,spring,react,python,mysql,mongodb,docker,git,postman,linux&perline=10" />
-</p>
-
-### Tech Stack
-
 <table align="center">
   <tr>
     <td align="center" width="110"><img src="https://skillicons.dev/icons?i=java" width="48" alt="Java"/><br/>Java</td>
