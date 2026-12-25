@@ -31,6 +31,25 @@
   <img src="https://skillicons.dev/icons?i=java,spring,react,python,mysql,mongodb,docker,git,postman,linux&perline=10" />
 </p>
 
+### Tech Stack
+
+<table align="center">
+  <tr>
+    <td align="center" width="110"><img src="https://skillicons.dev/icons?i=java" width="48" alt="Java"/><br/>Java</td>
+    <td align="center" width="110"><img src="https://skillicons.dev/icons?i=spring" width="48" alt="Spring"/><br/>Spring</td>
+    <td align="center" width="110"><img src="https://skillicons.dev/icons?i=react" width="48" alt="React"/><br/>React</td>
+    <td align="center" width="110"><img src="https://skillicons.dev/icons?i=python" width="48" alt="Python"/><br/>Python</td>
+    <td align="center" width="110"><img src="https://skillicons.dev/icons?i=mysql" width="48" alt="MySQL"/><br/>MySQL</td>
+  </tr>
+  <tr>
+    <td align="center" width="110"><img src="https://skillicons.dev/icons?i=mongodb" width="48" alt="MongoDB"/><br/>MongoDB</td>
+    <td align="center" width="110"><img src="https://skillicons.dev/icons?i=docker" width="48" alt="Docker"/><br/>Docker</td>
+    <td align="center" width="110"><img src="https://skillicons.dev/icons?i=git" width="48" alt="Git"/><br/>Git</td>
+    <td align="center" width="110"><img src="https://skillicons.dev/icons?i=postman" width="48" alt="Postman"/><br/>Postman</td>
+    <td align="center" width="110"><img src="https://skillicons.dev/icons?i=linux" width="48" alt="Linux"/><br/>Linux</td>
+  </tr>
+</table>
+
 ---
 
 ### Projects
