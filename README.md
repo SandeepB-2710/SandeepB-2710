@@ -90,6 +90,21 @@
   <img src="https://img.shields.io/badge/Linux-1F2430?style=flat&logo=linux&logoColor=FCC624&logoSize=auto" height="32" alt="Linux"/>
 </p>
 
+### Tech Stack
+
+<p>
+  <img src="./assets/tech/java.svg" alt="Java"/>
+  <img src="./assets/tech/spring.svg" alt="Spring"/>
+  <img src="./assets/tech/react.svg" alt="React"/>
+  <img src="./assets/tech/python.svg" alt="Python"/>
+  <img src="./assets/tech/mysql.svg" alt="MySQL"/>
+  <img src="./assets/tech/mongodb.svg" alt="MongoDB"/>
+  <img src="./assets/tech/docker.svg" alt="Docker"/>
+  <img src="./assets/tech/git.svg" alt="Git"/>
+  <img src="./assets/tech/postman.svg" alt="Postman"/>
+  <img src="./assets/tech/linux.svg" alt="Linux"/>
+</p>
+
 ---
 
 ### Projects
