@@ -7,20 +7,14 @@
 </p>
 
 <!-- Social Badges — clean flat style -->
-<p align="center">
-  <a href="https://linkedin.com/in/sandeep-badiger" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" height="28"/>
-  </a>
-  &nbsp;
-  <a href="mailto:bsandeep2277@gmail.com">
-    <img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" height="28"/>
-  </a>
-  &nbsp;
-  <a href="https://github.com/SandeepB-2710">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" height="28"/>
-  </a>
-  &nbsp;
-  <img src="https://komarev.com/ghpvc/?username=sandeepb-2710&style=for-the-badge&color=70A5FD&label=PROFILE+VIEWS" height="28"/>
+<p>
+  <a href="https://linkedin.com/in/sandeep-badiger"><img src="./assets/tech/linkedin.svg" alt="LinkedIn"/></a>
+  <a href="mailto:bsandeep2277@gmail.com"><img src="./assets/tech/gmail.svg" alt="Gmail"/></a>
+  <a href="https://github.com/SandeepB-2710"><img src="./assets/tech/github.svg" alt="GitHub"/></a>
+</p>
+
+<p>
+  <img src="https://komarev.com/ghpvc/?username=sandeepb-2710&style=flat&color=70A5FD&label=PROFILE+VIEWS" alt="Profile views"/>
 </p>
 
 ---
