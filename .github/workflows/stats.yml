@@ -20,7 +20,7 @@ jobs:
           LOGIN: ${{ github.repository_owner }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request
+          import json, os, re, urllib.request
 
           query = """query($login: String!) {
             user(login: $login) {
@@ -44,6 +44,18 @@ jobs:
           active = sum(d["contributionCount"] > 0 for w in weeks for d in w["contributionDays"])
           repos = user["repositories"]["totalCount"]
 
+          # Read the view count from the same counter the README badge uses.
+          views = "N/A"
+          try:
+              url = "https://komarev.com/ghpvc/?username=sandeepb-2710&style=flat"
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              badge = urllib.request.urlopen(req, timeout=30).read().decode()
+              found = re.findall(r">\s*([0-9][0-9,.]*[kKM]?)\s*</text>", badge)
+              if found:
+                  views = found[-1]
+          except OSError as error:
+              print("Could not read profile views:", error)
+
           def column(x, number, label, note):
               return (f'<text x="{x}" y="80" font-size="28" font-weight="700" fill="#70a5fd">{number}</text>'
                       f'<text x="{x}" y="116" font-size="14" fill="#70a5fd">{label}</text>'
@@ -51,10 +63,12 @@ jobs:
 
           svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195">'
                  '<rect width="495" height="195" rx="4.5" fill="#1a1b27"/>'
-                 '<line x1="247.5" y1="28" x2="247.5" y2="170" stroke="#e4e2e2"/>'
+                 '<line x1="165" y1="28" x2="165" y2="170" stroke="#e4e2e2"/>'
+                 '<line x1="330" y1="28" x2="330" y2="170" stroke="#e4e2e2"/>'
                  '<g font-family="\'Segoe UI\', Ubuntu, sans-serif" text-anchor="middle">'
-                 + column(123.75, active, "Active Days", "Last year")
-                 + column(371.25, repos, "Public Repositories", "Forks not counted")
+                 + column(82.5, active, "Active Days", "Last year")
+                 + column(247.5, repos, "Public Repositories", "Forks not counted")
+                 + column(412.5, views, "Profile Views", "All time")
                  + '</g></svg>')
           open("solo-stats.svg", "w").write(svg)
           PY
