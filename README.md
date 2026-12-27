@@ -1,4 +1,3 @@
----
 <h1 align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=28&pause=1000&color=70A5FD&center=true&vCenter=true&width=500&lines=Hi+%F0%9F%91%8B%2C+I'm+Sandeep+Badiger;Full+Stack+Java+Developer;Spring+Boot+%2B+ReactJS" alt="Typing SVG" />
 </h1>
@@ -43,6 +42,16 @@
 
 ---
 
+
+
+###  GitHub Stats
+
+<p align="left">
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=sandeepb-2710&theme=tokyonight&hide_border=true" width="49%" />
+  <img src="./solo-stats.svg" width="49%" />
+</p>
+<p align="center">
+
 ### GitHub Stats
 
 <p align="left">
@@ -54,3 +63,4 @@
 ---
 
   <i> Open to Full Stack / Backend Engineering roles — feel free to reach out!</i>
+</p>
