@@ -50,9 +50,15 @@
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=sandeepb-2710&theme=tokyonight&hide_border=true" width="49%" />
   <img src="./solo-stats.svg" width="49%" />
 </p>
-
-
 <p align="center">
+
+### GitHub Stats
+
+<p align="left">
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=sandeepb-2710&theme=tokyonight&hide_border=true" width="49%" alt="Contributions and streaks" />
+  <img src="./solo-stats.svg" width="49%" alt="Active days, public repositories and profile views" />
+  <img src="https://komarev.com/ghpvc/?username=sandeepb-2710" width="1" height="1" alt=""/>
+</p>
 
 ---
 
