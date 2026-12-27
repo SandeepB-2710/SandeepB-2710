@@ -7,6 +7,15 @@
 </p>
 
 <!-- Social Badges — clean flat style -->
+<!-- Social Badges — clean flat style -->
+<p align="center">
+  <a href="https://linkedin.com/in/sandeep-badiger"><img src="./linkedin.svg" alt="LinkedIn" align="top"/></a>
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bsandeep2277@gmail.com"><img src="./gmail.svg" alt="Gmail" align="top"/></a>
+  <a href="https://github.com/SandeepB-2710"><img src="./github.svg" alt="GitHub" align="top"/></a>
+  <!-- tiny view counter: keep this so visits are still counted -->
+  <img src="https://komarev.com/ghpvc/?username=sandeepb-2710" width="1" height="1" alt=""/>
+</p>
+
 <p align="center">
   <a href="https://linkedin.com/in/sandeep-badiger"><img src="./linkedin.svg" alt="LinkedIn" align="top"/></a>
   <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bsandeep2277@gmail.com"><img src="./gmail.svg" alt="Gmail" align="top"/></a>
