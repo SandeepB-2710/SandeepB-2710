@@ -16,17 +16,6 @@
   <img src="https://komarev.com/ghpvc/?username=sandeepb-2710" width="1" height="1" alt=""/>
 </p>
 
-<p align="center">
-  <a href="https://linkedin.com/in/sandeep-badiger"><img src="./linkedin.svg" alt="LinkedIn" align="top"/></a>
-  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bsandeep2277@gmail.com"><img src="./gmail.svg" alt="Gmail" align="top"/></a>
-  <a href="https://github.com/SandeepB-2710"><img src="./github.svg" alt="GitHub" align="top"/></a>
-  &nbsp;&nbsp;
-
-  <img src="https://komarev.com/ghpvc/?username=sandeepb-2710&style=flat&color=70A5FD&label=%F0%9F%91%81%EF%B8%8F" width="91" height="38" alt="Profile views" align="top"/>
-
-
-</p>
-
 ---
 
 ### Tech Stack
