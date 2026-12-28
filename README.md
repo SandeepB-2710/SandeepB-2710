@@ -2,6 +2,9 @@
 
 ---
 
+<p align="center"><a href="#"><img src="./header-intro.svg?v=2" width="68%" alt="Sandeep Badiger, Full Stack Java Developer. B.E. Computer Science graduate building apps with Java, Spring Boot and ReactJS, with internship experience and exposure to AI/ML. Bangalore, India" align="top"/></a><a href="https://linkedin.com/in/sandeep-badiger"><img src="./header-linkedin.svg?v=2" width="10.5%" alt="LinkedIn" align="top"/></a><a href="https://mail.google.com/mail/?view=cm&fs=1&to=bsandeep2277@gmail.com"><img src="./header-gmail.svg?v=2" width="10.5%" alt="Gmail" align="top"/></a><a href="https://github.com/SandeepB-2710"><img src="./header-github.svg?v=2" width="10.5%" alt="GitHub" align="top"/></a></p>
+
+---
 <!-- Social Badges — clean flat style -->
 <p align="center">
   <a href="https://linkedin.com/in/sandeep-badiger"><img src="./linkedin.svg" alt="LinkedIn" align="top"/></a>
