@@ -7,7 +7,6 @@
 </p>
 
 <!-- Social Badges — clean flat style -->
-<!-- Social Badges — clean flat style -->
 <p align="center">
   <a href="https://linkedin.com/in/sandeep-badiger"><img src="./linkedin.svg" alt="LinkedIn" align="top"/></a>
   <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bsandeep2277@gmail.com"><img src="./gmail.svg" alt="Gmail" align="top"/></a>
