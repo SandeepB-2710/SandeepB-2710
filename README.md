@@ -1,24 +1,4 @@
----
-
-<p align="center"><a href="#"><img src="./header-intro-v3.svg" width="68%" alt="Sandeep Badiger, Full Stack Java Developer. B.E. Computer Science graduate building apps with Java, Spring Boot and ReactJS, with internship experience and exposure to AI/ML. Bangalore, India" align="top"/></a><a href="https://linkedin.com/in/sandeep-badiger"><img src="./header-linkedin-v3.svg" width="10.5%" alt="LinkedIn" align="top"/></a><a href="https://mail.google.com/mail/?view=cm&fs=1&to=bsandeep2277@gmail.com"><img src="./header-gmail-v3.svg" width="10.5%" alt="Gmail" align="top"/></a><a href="https://github.com/SandeepB-2710"><img src="./header-github-v3.svg" width="10.5%" alt="GitHub" align="top"/></a></p>
-
----
-
-<p align="center"><a href="#"><img src="./header-intro.svg?v=2" width="68%" alt="Sandeep Badiger, Full Stack Java Developer. B.E. Computer Science graduate building apps with Java, Spring Boot and ReactJS, with internship experience and exposure to AI/ML. Bangalore, India" align="top"/></a><a href="https://linkedin.com/in/sandeep-badiger"><img src="./header-linkedin.svg?v=2" width="10.5%" alt="LinkedIn" align="top"/></a><a href="https://mail.google.com/mail/?view=cm&fs=1&to=bsandeep2277@gmail.com"><img src="./header-gmail.svg?v=2" width="10.5%" alt="Gmail" align="top"/></a><a href="https://github.com/SandeepB-2710"><img src="./header-github.svg?v=2" width="10.5%" alt="GitHub" align="top"/></a></p>
-
----
-
-<p align="center"><a href="#"><img src="./header-intro.svg" width="68%" alt="Sandeep Badiger, Java Developer. B.E. Computer Science graduate building apps with Java, Spring Boot and ReactJS, with internship experience and exposure to AI/ML. Bangalore, India" align="top"/></a><a href="https://linkedin.com/in/sandeep-badiger"><img src="./header-linkedin.svg" width="10.5%" alt="LinkedIn" align="top"/></a><a href="https://mail.google.com/mail/?view=cm&fs=1&to=bsandeep2277@gmail.com"><img src="./header-gmail.svg" width="10.5%" alt="Gmail" align="top"/></a><a href="https://github.com/SandeepB-2710"><img src="./header-github.svg" width="10.5%" alt="GitHub" align="top"/></a></p>
-
----
-<!-- Social Badges — clean flat style -->
-<p align="center">
-  <a href="https://linkedin.com/in/sandeep-badiger"><img src="./linkedin.svg" alt="LinkedIn" align="top"/></a>
-  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bsandeep2277@gmail.com"><img src="./gmail.svg" alt="Gmail" align="top"/></a>
-  <a href="https://github.com/SandeepB-2710"><img src="./github.svg" alt="GitHub" align="top"/></a>
-  <!-- tiny view counter: keep this so visits are still counted -->
-  <img src="https://komarev.com/ghpvc/?username=sandeepb-2710" width="1" height="1" alt=""/>
-</p>
+<p align="center"><a href="#"><picture><source media="(prefers-color-scheme: dark)" srcset="./header-intro-dark.svg"/><img src="./header-intro-light.svg" width="67.89%" alt="Sandeep Badiger, Full Stack Java Developer" align="top"/></picture></a><a href="https://linkedin.com/in/sandeep-badiger"><picture><source media="(prefers-color-scheme: dark)" srcset="./header-linkedin-dark.svg"/><img src="./header-linkedin-light.svg" width="10.53%" alt="LinkedIn" align="top"/></picture></a><a href="https://mail.google.com/mail/?view=cm&fs=1&to=bsandeep2277@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./header-gmail-dark.svg"/><img src="./header-gmail-light.svg" width="10.53%" alt="Gmail" align="top"/></picture></a><a href="https://github.com/SandeepB-2710"><picture><source media="(prefers-color-scheme: dark)" srcset="./header-github-dark.svg"/><img src="./header-github-light.svg" width="10.53%" alt="GitHub" align="top"/></picture></a></p>
 
 ---
 
@@ -48,13 +28,13 @@
 
 ### GitHub Stats
 
-<p align="left">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=sandeepb-2710&theme=tokyonight&hide_border=true" width="49%" alt="Contributions and streaks" />
-  <img src="./solo-stats.svg" width="49%" alt="Active days, public repositories and profile views" />
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./stats-dark.svg"/><img src="./stats-light.svg" width="100%" alt="GitHub stats: contributions, streaks, active days, repositories and profile views"/></picture>
   <img src="https://komarev.com/ghpvc/?username=sandeepb-2710" width="1" height="1" alt=""/>
 </p>
 
 ---
 
+<p align="center">
   <i> Open to Full Stack / Backend Engineering roles — feel free to reach out!</i>
 </p>
