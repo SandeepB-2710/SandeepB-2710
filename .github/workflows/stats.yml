@@ -1,9 +1,11 @@
-name: Update stats card
+name: Update profile cards
 
 on:
   schedule:
     - cron: "30 0 * * *"   # daily, 6:00 AM India time
-  workflow_dispatch:        # adds a "Run workflow" button
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/stats.yml"]   # redraw right after you edit this file
 
 permissions:
   contents: write
@@ -14,68 +16,167 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Draw the card
+      - name: Draw the cards
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LOGIN: ${{ github.repository_owner }}
         run: |
           python3 - <<'PY'
-          import json, os, re, urllib.request
+          import base64, datetime as dt, html, json, os, re, urllib.request
+          from math import comb
 
-          query = """query($login: String!) {
-            user(login: $login) {
-              repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) { totalCount }
-              contributionsCollection {
-                contributionCalendar { weeks { contributionDays { contributionCount } } }
-              }
-            }
-          }"""
-          request = urllib.request.Request(
-              "https://api.github.com/graphql",
-              data=json.dumps({"query": query, "variables": {"login": os.environ["LOGIN"]}}).encode(),
-              headers={"Authorization": "bearer " + os.environ["TOKEN"]},
-          )
-          reply = json.load(urllib.request.urlopen(request))
-          if "errors" in reply:
-              raise SystemExit(reply["errors"])
+          # ===== EDIT YOUR HEADER TEXT HERE =====
+          NAME = "Sandeep Badiger"
+          TITLE = "Full Stack Java Developer"
+          LINE_1 = "B.E. Computer Science graduate building apps with Java, Spring Boot"
+          LINE_2 = "and ReactJS, with internship experience and exposure to AI/ML."
+          LOCATION = "Bangalore, India"
+          # ======================================
 
-          user = reply["data"]["user"]
-          weeks = user["contributionsCollection"]["contributionCalendar"]["weeks"]
-          active = sum(d["contributionCount"] > 0 for w in weeks for d in w["contributionDays"])
-          repos = user["repositories"]["totalCount"]
+          THEMES = {
+              "dark": dict(bg="#1b1c1f", edge="#1b1c1f", text="#ffffff", body="#e6e6e6", muted="#9a9a9a",
+                           blue="#70a5fd", purple="#bf91f3", teal="#38bdae", line="#aaaaaa"),
+              "light": dict(bg="#ffffff", edge="#d0d7de", text="#1f2328", body="#32383f", muted="#656d76",
+                            blue="#0969da", purple="#8250df", teal="#0f766e", line="#57606a"),
+          }
+          FONT = "'Segoe UI', Ubuntu, Arial, sans-serif"
 
-          # Read the view count from the same counter the README badge uses.
+          def api(query, **variables):
+              request = urllib.request.Request("https://api.github.com/graphql",
+                  data=json.dumps({"query": query, "variables": variables}).encode(),
+                  headers={"Authorization": "bearer " + os.environ["TOKEN"]})
+              reply = json.load(urllib.request.urlopen(request, timeout=30))
+              if "errors" in reply:
+                  raise SystemExit(reply["errors"])
+              return reply["data"]["user"]
+
+          login = os.environ["LOGIN"]
+          info = api("""query($login: String!) { user(login: $login) { createdAt
+            repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) { totalCount } } }""", login=login)
+          today = dt.datetime.now(dt.timezone.utc).date()
+          days = {}
+          for year in range(int(info["createdAt"][:4]), today.year + 1):
+              data = api("""query($login: String!, $from: DateTime!, $to: DateTime!) { user(login: $login) {
+                contributionsCollection(from: $from, to: $to) { contributionCalendar { weeks {
+                contributionDays { date contributionCount } } } } } }""",
+                login=login, **{"from": f"{year}-01-01T00:00:00Z", "to": f"{year}-12-31T23:59:59Z"})
+              for week in data["contributionsCollection"]["contributionCalendar"]["weeks"]:
+                  for day in week["contributionDays"]:
+                      date = dt.date.fromisoformat(day["date"])
+                      if date <= today:
+                          days[date] = day["contributionCount"]
+
+          total = sum(days.values())
+          made = [d for d in sorted(days) if days[d]]
+          active = sum(1 for d in made if d > today - dt.timedelta(days=365))
+          runs = []
+          for d in made:
+              if runs and d - runs[-1][-1] == dt.timedelta(days=1):
+                  runs[-1].append(d)
+              else:
+                  runs.append([d])
+          longest = max(runs, key=len, default=[])
+          current = runs[-1] if runs and (today - runs[-1][-1]).days <= 1 else []
+
           views = "N/A"
           try:
-              url = "https://komarev.com/ghpvc/?username=sandeepb-2710&style=flat"
-              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-              badge = urllib.request.urlopen(req, timeout=30).read().decode()
-              found = re.findall(r">\s*([0-9][0-9,.]*[kKM]?)\s*</text>", badge)
+              req = urllib.request.Request(f"https://komarev.com/ghpvc/?username={login.lower()}&style=flat",
+                                           headers={"User-Agent": "Mozilla/5.0"})
+              found = re.findall(r">\s*([0-9][0-9,.]*[kKM]?)\s*</text>",
+                                 urllib.request.urlopen(req, timeout=30).read().decode())
               if found:
                   views = found[-1]
           except OSError as error:
               print("Could not read profile views:", error)
 
-          def column(x, number, label, note):
-              return (f'<text x="{x}" y="80" font-size="28" font-weight="700" fill="#70a5fd">{number}</text>'
-                      f'<text x="{x}" y="116" font-size="14" fill="#70a5fd">{label}</text>'
-                      f'<text x="{x}" y="146" font-size="12" fill="#38bdae">{note}</text>')
+          def short(d):
+              return f"{d:%b} {d.day}"
 
-          svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195">'
-                 '<rect width="495" height="195" rx="4.5" fill="#1a1b27"/>'
-                 '<line x1="165" y1="28" x2="165" y2="170" stroke="#e4e2e2"/>'
-                 '<line x1="330" y1="28" x2="330" y2="170" stroke="#e4e2e2"/>'
-                 '<g font-family="\'Segoe UI\', Ubuntu, sans-serif" text-anchor="middle">'
-                 + column(82.5, active, "Active Days", "Last year")
-                 + column(247.5, repos, "Public Repositories", "Forks not counted")
-                 + column(412.5, views, "Profile Views", "All time")
-                 + '</g></svg>')
-          open("solo-stats.svg", "w").write(svg)
+          def span(run):
+              return f"{short(run[0])} - {short(run[-1])}" if run else "No streak yet"
+
+          def text(x, y, value, size, colour, weight=400, anchor="start"):
+              return (f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{size}" font-weight="{weight}" '
+                      f'fill="{colour}" text-anchor="{anchor}">{html.escape(str(value))}</text>')
+
+          def save(name, width, height, body):
+              with open(name, "w") as f:
+                  f.write(f'<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" '
+                          f'width="{width}" height="{height}" viewBox="0 0 {width} {height}">{body}</svg>')
+
+          def corner(r=48):
+              points = [(r, 0), (r * .625, 0), (r * .3125, 0), (r / 12, 0),
+                        (0, r / 12), (0, r * .3125), (0, r * .625), (0, r)]
+              return [tuple(sum(comb(7, i) * (1 - t) ** (7 - i) * t ** i * points[i][k] for i in range(8))
+                            for k in (0, 1)) for t in (j / 48 for j in range(49))]
+
+          def path(points):
+              return "M" + " L".join(f"{x:.2f} {y:.2f}" for x, y in points)
+
+          def shape(w, h, c, left=True, right=True):
+              """Card background with G3 corners. A side that is off has no corners or border."""
+              top_left = corner()[::-1] if left else [(0, 0)]
+              top_right = [(w - x, y) for x, y in corner()] if right else [(w, 0)]
+              bottom_right = [(w - x, h - y) for x, y in corner()[::-1]] if right else [(w, h)]
+              bottom_left = [(x, h - y) for x, y in corner()] if left else [(0, h)]
+              fill = path(top_left + top_right + bottom_right + bottom_left) + "Z"
+              out = f'<path d="{fill}" fill="{c["bg"]}"/>'
+              # border: draw only the outer edges, never the joins between pieces
+              if left and right:
+                  edges = [fill]
+              elif left:
+                  edges = [path([(w, h)] + bottom_left + top_left + [(w, 0)])]
+              elif right:
+                  edges = [path([(0, 0)] + top_right + bottom_right + [(0, h)])]
+              else:
+                  edges = [f"M0 0H{w}", f"M0 {h}H{w}"]
+              for e in edges:
+                  out += f'<path d="{e}" fill="none" stroke="{c["edge"]}" stroke-width="1.5"/>'
+              return out
+
+          for theme, c in THEMES.items():
+              # header: text piece + three clickable icon pieces
+              save(f"header-intro-{theme}.svg", 580, 180, shape(580, 180, c, right=False)
+                   + text(28, 52, NAME, 30, c["text"], 700) + text(28, 80, TITLE, 17, c["blue"], 600)
+                   + text(28, 114, LINE_1, 14, c["body"]) + text(28, 135, LINE_2, 14, c["body"])
+                   + text(28, 161, LOCATION, 13, c["muted"])
+                   + f'<line x1="578" y1="25" x2="578" y2="155" stroke="{c["line"]}" stroke-width="0.6" stroke-opacity="0.3"/>')
+              for icon in ("linkedin", "gmail", "github"):
+                  with open(icon + ".svg", "rb") as f:
+                      encoded = base64.b64encode(f.read()).decode()
+                  save(f"header-{icon}-{theme}.svg", 90, 180, shape(90, 180, c, left=False, right=icon == "github")
+                       + f'<image preserveAspectRatio="xMidYMid meet" x="-5.5" y="25" width="101" height="130" href="data:image/svg+xml;base64,{encoded}"/>')
+
+              # one stats card with six equal columns
+              body = shape(990, 195, c)
+              for i in range(1, 6):
+                  body += f'<line x1="{i * 165}" y1="40" x2="{i * 165}" y2="155" stroke="{c["line"]}" stroke-width="0.8" stroke-opacity="0.3"/>'
+              since = f"Since {short(made[0])}, {made[0].year}" if made else "No activity yet"
+              columns = [(total, "Total Contributions", since), None,
+                         (len(longest), "Longest Streak", span(longest)),
+                         (active, "Active Days", "Last year"),
+                         (info["repositories"]["totalCount"], "Public Repositories", "Forks not counted"),
+                         (views, "Profile Views", "All time")]
+              for i, column in enumerate(columns):
+                  x = i * 165 + 82.5
+                  if column:
+                      number, label, note = column
+                      body += (text(x, 86, number, 30, c["blue"], 700, "middle")
+                               + text(x, 122, label, 14, c["text"], 600, "middle")
+                               + text(x, 148, note, 12, c["teal"], 400, "middle"))
+                  else:
+                      body += (f'<circle cx="{x}" cy="75" r="36" fill="none" stroke="{c["blue"]}" stroke-width="4.5"/>'
+                               f'<circle cx="{x}" cy="39" r="12" fill="{c["bg"]}"/>'
+                               f'<path transform="translate({x - 9} 26)" fill="{c["blue"]}" d="M10 0C11 5 17 7 17 14C17 19 13 22 9 22C4 22 1 19 1 14C1 11 2 9 4 7C4 10 5 11 7 11C6 7 7 3 10 0Z"/>'
+                               + text(x, 84, len(current), 26, c["purple"], 700, "middle")
+                               + text(x, 138, "Current Streak", 14, c["purple"], 700, "middle")
+                               + text(x, 162, span(current), 12, c["teal"], 400, "middle"))
+              save(f"stats-{theme}.svg", 990, 195, body)
           PY
 
-      - name: Save the card if it changed
+      - name: Save the cards if they changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add solo-stats.svg
-          git diff --cached --quiet || (git commit -m "Update stats card" && git push)
+          git add header-*-dark.svg header-*-light.svg stats-dark.svg stats-light.svg
+          git diff --cached --quiet || (git commit -m "Update profile cards" && git push)
