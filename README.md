@@ -1,10 +1,6 @@
-<h1 align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=28&pause=1000&color=70A5FD&center=true&vCenter=true&width=500&lines=Hi+%F0%9F%91%8B%2C+I'm+Sandeep+Badiger;Full+Stack+Java+Developer;Spring+Boot+%2B+ReactJS" alt="Typing SVG" />
-</h1>
+<p align="center"><a href="#"><img src="./header-intro.svg" width="68%" alt="Sandeep Badiger, Full Stack Java Developer. B.E. Computer Science graduate building apps with Java, Spring Boot and ReactJS, with internship experience and exposure to AI/ML. Bangalore, India" align="top"/></a><a href="https://linkedin.com/in/sandeep-badiger"><img src="./header-linkedin.svg" width="10.5%" alt="LinkedIn" align="top"/></a><a href="https://mail.google.com/mail/?view=cm&fs=1&to=bsandeep2277@gmail.com"><img src="./header-gmail.svg" width="10.5%" alt="Gmail" align="top"/></a><a href="https://github.com/SandeepB-2710"><img src="./header-github.svg" width="10.5%" alt="GitHub" align="top"/></a></p>
 
-<p align="center">
-  Passionate about building scalable backends and AI-powered applications &nbsp;|&nbsp; Bangalore, India
-</p>
+---
 
 <!-- Social Badges — clean flat style -->
 <p align="center">
