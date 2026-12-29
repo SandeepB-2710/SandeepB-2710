@@ -21,9 +21,7 @@
 
 ### Projects
 
-<span style="font-size: 20px;">
 -  ***[InfoCircle](https://github.com/SandeepB-2710/InfoCircle)*** — Full stack blogging platform · Spring Boot REST API + ReactJS SPA · JWT auth + role-based access
-</span>
 -  ***[RedditGPT](https://github.com/SandeepB-2710)*** — LLM-powered AI assistant · LangChain + OpenAI · trained on 100K+ Reddit posts
 
 ---
