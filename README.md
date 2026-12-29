@@ -21,13 +21,6 @@
 
 ### Projects
 
-### 📝 [InfoCircle](https://github.com/SandeepB-2710/InfoCircle)
-A full stack blogging platform where users can write posts, add images, comment and search. Built by a team of four.
-
-`Java 17` `Spring Boot` `Spring Security` `JWT` `MySQL` `ReactJS` `Swagger`
-
-[**View backend code →**](https://github.com/SandeepB-2710/InfoCircle)
-
 -  **[InfoCircle](https://github.com/SandeepB-2710/InfoCircle)** — Full stack blogging platform · Spring Boot REST API + ReactJS SPA · JWT auth + role-based access
 -  **[RedditGPT](https://github.com/SandeepB-2710)** — LLM-powered AI assistant · LangChain + OpenAI · trained on 100K+ Reddit posts
 
